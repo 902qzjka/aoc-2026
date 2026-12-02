@@ -12,12 +12,21 @@ the file needs a `Solution` class inheriting from `aoc.days.BaseSolution`.
 the input file is available as a list of strings as `self.input` (each line is one string).
 
 ```py
+from typing import override
+
 from aoc.days import BaseSolution
 
 class Solution(BaseSolution):
-    def part_one(self):
+    # optional: if both days use the same processed input, define a process() method
+    @override
+    def process(self):
         ...
 
-    def part_two(self):
+    @override
+    def part_one(self) -> str:
+        ...
+
+    @override
+    def part_two(self) -> str:
         ...
 ```

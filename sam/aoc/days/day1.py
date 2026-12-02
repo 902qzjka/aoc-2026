@@ -1,31 +1,26 @@
 import math
+from typing import override
 
 from aoc.days import BaseSolution
 
 
 class Solution(BaseSolution):
-    def usages(self, from_most_used=True) -> list[int]:
-        # list of [entry ID] to [number of uses]
-        most_used: list[tuple[int, int]] = []
-
+    @override
+    def process(self):
+        most_used: dict[int, int] = {}
         for line in self.input:
             entry_id = int(line)
-            idx = next((x[0] for x in enumerate(most_used) if x[1][0] == entry_id), -1)
-            if idx == -1:
-                most_used.append((entry_id, 1))
-            else:
-                most_used[idx] = (entry_id, most_used[idx][1] + 1)
+            most_used[entry_id] = most_used.get(entry_id, 0) + 1
 
-        # for part one we sort in descending number of uses, for part two we sort ascending
-        most_used.sort(key=lambda x: x[1], reverse=from_most_used)
-        return [x[0] for x in most_used]
+        # iter(dict) is a shortcut for iter(dict.keys())
+        self.usages = sorted(most_used, key=lambda id: most_used[id], reverse=True)
 
+    @override
     def part_one(self):
-        most_used = self.usages(from_most_used=True)
-        answer = math.prod(most_used[:3])
+        answer = math.prod(self.usages[:3])
         return str(answer)
 
+    @override
     def part_two(self):
-        least_used = self.usages(from_most_used=False)
-        answer = math.prod(least_used[:3])
+        answer = math.prod(self.usages[-3:])
         return str(answer)

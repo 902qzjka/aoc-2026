@@ -10,10 +10,16 @@ class BaseSolution(Protocol):
         with open(self._input_path(n), "r") as f:
             self.input = [s.strip() for s in f]
 
+    def process(self) -> None: ...
     def part_one(self) -> str: ...
     def part_two(self) -> str: ...
 
     def execute(self):
+        try:
+            self.process()
+        except NotImplementedError:
+            pass
+
         res = self.part_one()
         print("=== Part one\n", res, "\n", sep="")
         try:
