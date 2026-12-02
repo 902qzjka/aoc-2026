@@ -38,3 +38,6 @@ print("Total base distance",calc_distance(data))
 sort_order = [1,6,5,4,3,2]
 data.sort(key = lambda val: sort_order.index(val))
 print("Total longest distance",calc_distance(data))
+
+#Total base distance 3714
+#Total longest distance 6097
