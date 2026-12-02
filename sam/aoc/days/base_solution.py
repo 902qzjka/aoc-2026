@@ -1,5 +1,8 @@
 import importlib
 import os
+from collections.abc import Callable
+from datetime import timedelta
+from time import perf_counter
 from typing import Protocol, Self
 
 
@@ -16,21 +19,33 @@ class BaseSolution(Protocol):
 
     def execute(self):
         try:
+            start = perf_counter()
             self.process()
+            end = perf_counter()
+            ms = timedelta(seconds=end - start).total_seconds() * 1000
+            print(f"Processed data in {ms}ms")
         except NotImplementedError:
             pass
 
-        res = self.part_one()
-        print("=== Part one\n", res, "\n", sep="")
+        res, ms = self._time(self.part_one)
+        print(f"=== Part one ({ms}ms)\n", res, "\n", sep="")
         try:
-            res = self.part_two()
-            print("=== Part two\n", res, "\n", sep="")
+            res, ms = self._time(self.part_two)
+            print(f"=== Part two ({ms}ms)\n", res, "\n", sep="")
         except NotImplementedError:
             print("=== Part two not implemented")
 
     @staticmethod
     def _input_path(n: int) -> str:
         return os.path.join(os.getcwd(), "input", f"day{n}.txt")
+
+    @staticmethod
+    def _time(fn: Callable[..., str]) -> tuple[str, float]:
+        start = perf_counter()
+        res = fn()
+        end = perf_counter()
+        ms = timedelta(seconds=end - start).total_seconds() * 1000
+        return (res, ms)
 
     @classmethod
     def load(cls, n: int) -> Self:

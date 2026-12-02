@@ -3,6 +3,7 @@
 ## running
 
 run a day's solution with `./main.py <day>`, like `./main.py 1`.
+this expects an input file in `input/`, like `input/day1.txt`.  
 if the solution is incomplete, only the first part is run.
 
 ## adding new solutions
