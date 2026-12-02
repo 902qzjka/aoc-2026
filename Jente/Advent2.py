@@ -15,6 +15,12 @@ for next in input:
     else: 
         move= (order.index(next) - order.index(current))+6
     distance+=move
-    print(current, move, next)
+    #print(current, move, next)
     current=next
-print(distance)
+print("Program distance: ", distance)
+
+# 2.2
+# Longest route
+# Count each, 6 for most distance between steps, 5 for changing color. So shouldn't it just be len(input)*6-5 (for switches) 
+# Er zijn geen bs! Dus beste orde is r >5> v >5> g >4> y>5 >o, is nog steeds -5 (1 minder switch, maar 1 groter) 
+print("Longest distance: ", len(input)*6-5)
