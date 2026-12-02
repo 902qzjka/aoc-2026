@@ -1,0 +1,23 @@
+# sam's advent of code solutions
+
+## running
+
+run a day's solution with `./main.py <day>`, like `./main.py 1`.
+if the solution is incomplete, only the first part is run.
+
+## adding new solutions
+
+create a file named `day<n>.py` in `aoc/days/`.
+the file needs a `Solution` class inheriting from `aoc.days.BaseSolution`.  
+the input file is available as a list of strings as `self.input` (each line is one string).
+
+```py
+from aoc.days import BaseSolution
+
+class Solution(BaseSolution):
+    def part_one(self):
+        ...
+
+    def part_two(self):
+        ...
+```
