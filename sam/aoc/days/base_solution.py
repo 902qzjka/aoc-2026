@@ -13,9 +13,14 @@ class BaseSolution(Protocol):
         with open(self._input_path(n), "r") as f:
             self.input = [s.strip() for s in f]
 
-    def process(self) -> None: ...
-    def part_one(self) -> str: ...
-    def part_two(self) -> str: ...
+    def process(self) -> None:
+        raise NotImplementedError()
+
+    def part_one(self) -> str:
+        raise NotImplementedError()
+
+    def part_two(self) -> str:
+        raise NotImplementedError()
 
     def execute(self):
         try:
@@ -27,13 +32,17 @@ class BaseSolution(Protocol):
         except NotImplementedError:
             pass
 
-        res, ms = self._time(self.part_one)
-        print(f"=== Part one ({ms}ms)\n", res, "\n", sep="")
+        try:
+            res, ms = self._time(self.part_one)
+            print(f"Part one (in {ms}ms): {res}", res, ms)
+        except NotImplementedError:
+            print("= Part one not implemented")
+
         try:
             res, ms = self._time(self.part_two)
-            print(f"=== Part two ({ms}ms)\n", res, "\n", sep="")
+            print(f"Part two (in {ms}ms): {res}", res, ms)
         except NotImplementedError:
-            print("=== Part two not implemented")
+            print("= Part two not implemented")
 
     @staticmethod
     def _input_path(n: int) -> str:
@@ -44,7 +53,7 @@ class BaseSolution(Protocol):
         start = perf_counter()
         res = fn()
         end = perf_counter()
-        ms = timedelta(seconds=end - start).total_seconds() * 1000
+        ms = round(timedelta(seconds=end - start).total_seconds() * 1000, 3)
         return (res, ms)
 
     @classmethod
