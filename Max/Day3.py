@@ -24,14 +24,12 @@ for i in range(length-1):
 					grid_counter+=1
 
 			#rotated and straight grid counter
-			for s in range(length): #s = size of square
-				if k+s+1<=length: #how I rotate, the 'k' coordinate stays constant so if this is larger, that size grid will never fit starting at the current location
+			for s in range(length-k): #s = size of square
+									#how I rotate, the 'k' coordinate stays constant so if this is larger, that size grid will never fit starting at the current location
 					for r in range(s): #r = rotation amount
 						if s+i-r<length and i-r>=0: #checking if the rotation is still inside the total grid
 							if data[i-r][k+(s)-r]== '#' and data[i+(s)-r][k+r]== '#' and data[i+(s)-2*r][k+(s)]== '#':
 								grid_counter_rot+=1
-				else:
-					break
 
 print("Number of square grids",grid_counter)
 #Grids=413
