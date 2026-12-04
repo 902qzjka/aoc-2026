@@ -2,7 +2,7 @@ def main (inputfile):
     part1(inputfile)
     part2(inputfile)
 
-#cry
+#cry. actually still crashes lmao
 def part2(inputfile):
     file = open(inputfile, "r")
     line = "".join(file.read().splitlines())
@@ -13,7 +13,9 @@ def part2(inputfile):
     while(not instr_found):
         split_line = [line[i:i+instr_needed] for i in range(0,len(line),instr_needed)]
         
-        print(split_line)
+        #print(split_line)
+        print(instr_needed)
+
 
         if not fill_str(split_line[0],split_line[1:]):
             instr_needed += 1
@@ -43,7 +45,9 @@ def part1(inputfile):
 #recursively fill in the '?' in the first substring
 def fill_str(str,subs) -> bool:
     #print(str,subs)
-    if '?' in str:
+    if not loose_check(str,subs):
+        return False
+    elif '?' in str:
         #print("yep een ?")
         for i in range(0,len(str)):
             #print(str,i)
@@ -69,3 +73,13 @@ def match_substrings(str1,substrings) -> bool:
                     return False
     return True
 
+#matches but ignores '?' for earlier checks
+def loose_check(str1,substrings) -> bool:
+    for i in range(0,len(str1)):
+        if str1[i] != '?':
+            for subs in substrings:
+                if len(subs) > i and subs[i] != '?':
+                    if str1[i] != subs[i]:
+                        #print(str1[0][i],subs[i], "false!")
+                        return False
+    return True
