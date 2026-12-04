@@ -3,7 +3,7 @@ import importlib
 import argparse
 import days
 
-DEFAULTDAY = "day1"
+DEFAULTDAY = "day3"
 
 def main():
 
