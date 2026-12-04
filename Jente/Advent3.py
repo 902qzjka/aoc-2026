@@ -13,3 +13,4 @@ for y in range(len(ys)):
                 i+=1
 print(squares)
 
+# Rotated squares
