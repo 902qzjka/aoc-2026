@@ -34,13 +34,13 @@ class BaseSolution(Protocol):
 
         try:
             res, ms = self._time(self.part_one)
-            print(f"Part one (in {ms}ms): {res}", res, ms)
+            print(f"Part one (in {ms}ms): {res}")
         except NotImplementedError:
             print("= Part one not implemented")
 
         try:
             res, ms = self._time(self.part_two)
-            print(f"Part two (in {ms}ms): {res}", res, ms)
+            print(f"Part two (in {ms}ms): {res}")
         except NotImplementedError:
             print("= Part two not implemented")
 
