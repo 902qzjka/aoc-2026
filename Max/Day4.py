@@ -4,23 +4,24 @@ file = f.read().splitlines()
 def key_finder(code):
 	found = False
 	barcode = list(code)
-	instr=1
+	key_length=1
 	while found is False:
 		i=0
 		key = [barcode[0]]
-		while i < len(barcode)-instr:
-			if barcode[i+instr]!=key[i%instr] and barcode[i+instr]!='?':
-				if key[i%instr] == '?':
-					key[i%instr] = barcode[i+instr]
+		while i < len(barcode)-key_length:
+			if barcode[i+key_length]!=key[i%key_length] and barcode[i+key_length]!='?':
+				if key[i%key_length] == '?':
+					key[i%key_length] = barcode[i+key_length]
+					i+=1
 				else:
 					instr+=1
-					key = barcode[0:instr]
+					key = barcode[0:key_length]
 					i=0
 			else:
 				i+=1
 
 		found=True
-	return instr
+	return key_length
 
 total_instr=0
 for line in file:
