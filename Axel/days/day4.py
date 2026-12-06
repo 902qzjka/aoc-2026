@@ -2,7 +2,7 @@ def main (inputfile):
     part1(inputfile)
     part2(inputfile)
 
-#cry. actually still crashes lmao
+#cry. actually still crashes lmao. last print before the crash is the answer 
 def part2(inputfile):
     file = open(inputfile, "r")
     line = "".join(file.read().splitlines())
